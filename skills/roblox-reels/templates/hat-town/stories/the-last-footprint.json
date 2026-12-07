@@ -1,0 +1,650 @@
+{
+  "version": 3,
+  "title": "The Last Footprint",
+  "environment": "medieval-night",
+  "look": {
+    "fog": 0.036,
+    "exposure": 1.02,
+    "bloom": 0.38,
+    "occlusion": 0.46,
+    "wetness": 0.72
+  },
+  "characters": {
+    "scout": {
+      "kind": "human",
+      "skin": "#c8906c",
+      "shirt": "#64505f",
+      "pants": "#3e475c",
+      "hair": "#362a37",
+      "shoes": "#554049",
+      "accent": "#c7976c",
+      "hairstyle": "curls",
+      "clothing": "jacket",
+      "accessories": [
+        "backpack",
+        "bandage"
+      ],
+      "proportions": {
+        "height": 0.93,
+        "width": 0.94,
+        "head": 1.02
+      }
+    },
+    "stalker": {
+      "kind": "creature",
+      "shell": "#465064",
+      "trim": "#544a63",
+      "eyes": "#5aead9",
+      "scale": 1.08
+    }
+  },
+  "shots": [
+    {
+      "seconds": 3.1,
+      "camera": {
+        "preset": "tracking",
+        "subject": "scout",
+        "position": [
+          2.68,
+          3.42,
+          9.5
+        ],
+        "target": [
+          -2.05,
+          2.22,
+          -3.65
+        ],
+        "drift": [
+          -0.9,
+          -0.36,
+          -2.02
+        ],
+        "fov": 50,
+        "focus": 7.6,
+        "aperture": 0.19
+      },
+      "actors": {
+        "scout": {
+          "from": [
+            -0.82,
+            0,
+            2.35
+          ],
+          "yaw": -2.87,
+          "action": "walk",
+          "expression": "neutral",
+          "to": [
+            -0.78,
+            0,
+            -0.61
+          ],
+          "ease": "linear"
+        }
+      },
+      "dialogue": {
+        "text": "The rain stopped. The street was empty."
+      },
+      "visuals": [
+        {
+          "type": "footprints",
+          "at": 1.14,
+          "duration": 1.96,
+          "color": "#49e6f2",
+          "positions": [
+            [
+              0.43,
+              0.024,
+              0.4
+            ],
+            [
+              -0.43,
+              0.024,
+              -0.62
+            ],
+            [
+              0.43,
+              0.024,
+              -1.6400000000000001
+            ],
+            [
+              -0.43,
+              0.024,
+              -2.66
+            ]
+          ],
+          "interval": 0.3,
+          "size": 0.92
+        },
+        {
+          "type": "particles",
+          "at": 0.09,
+          "duration": 3.01,
+          "color": "#a4b9d3",
+          "position": [
+            0.03,
+            -1.45,
+            -3.9
+          ],
+          "size": 2.0,
+          "count": 94
+        }
+      ],
+      "effects": [
+        {
+          "at": 0.63,
+          "sound": "tap"
+        },
+        {
+          "at": 1.36,
+          "sound": "tap"
+        },
+        {
+          "at": 2.16,
+          "sound": "tap"
+        }
+      ]
+    },
+    {
+      "seconds": 3.4,
+      "camera": {
+        "preset": "low-angle",
+        "subject": "scout",
+        "position": [
+          0.32,
+          0.8,
+          2.92
+        ],
+        "target": [
+          0.05,
+          1.02,
+          -7.3
+        ],
+        "drift": [
+          -0.42,
+          0.23,
+          -1.72
+        ],
+        "fov": 49,
+        "focus": 6.7,
+        "aperture": 0.24
+      },
+      "actors": {
+        "scout": {
+          "from": [
+            -1.6,
+            0,
+            -4.0
+          ],
+          "yaw": -2.9,
+          "action": "idle",
+          "expression": "surprised",
+          "actions": [
+            {
+              "at": 1.18,
+              "action": "point",
+              "blend": 0.38
+            }
+          ]
+        }
+      },
+      "dialogue": {
+        "text": "Then the first footprint began to glow."
+      },
+      "visuals": [
+        {
+          "type": "footprints",
+          "at": 0.05,
+          "duration": 3.35,
+          "color": "#49e6f2",
+          "positions": [
+            [
+              0.43,
+              0.024,
+              0.4
+            ],
+            [
+              -0.43,
+              0.024,
+              -0.62
+            ],
+            [
+              0.43,
+              0.024,
+              -1.6400000000000001
+            ],
+            [
+              -0.43,
+              0.024,
+              -2.66
+            ],
+            [
+              0.43,
+              0.024,
+              -3.68
+            ],
+            [
+              -0.43,
+              0.024,
+              -4.699999999999999
+            ],
+            [
+              0.43,
+              0.024,
+              -5.72
+            ],
+            [
+              -0.43,
+              0.024,
+              -6.74
+            ]
+          ],
+          "interval": 0.25,
+          "size": 1.05
+        },
+        {
+          "type": "footprints",
+          "at": 1.46,
+          "duration": 1.94,
+          "color": "#49e6f2",
+          "positions": [
+            [
+              0.38,
+              0.024,
+              -7.65
+            ],
+            [
+              -0.38,
+              0.024,
+              -8.56
+            ],
+            [
+              0.38,
+              0.024,
+              -9.47
+            ],
+            [
+              -0.38,
+              0.024,
+              -10.38
+            ],
+            [
+              0.38,
+              0.024,
+              -11.290000000000001
+            ]
+          ],
+          "interval": 0.18,
+          "size": 0.84
+        },
+        {
+          "type": "particles",
+          "at": 0.45,
+          "duration": 2.95,
+          "color": "#6cdbef",
+          "position": [
+            0.22,
+            -1.11,
+            -6
+          ],
+          "size": 1.75,
+          "count": 68
+        }
+      ],
+      "effects": [
+        {
+          "at": 1.2,
+          "sound": "chime"
+        },
+        {
+          "at": 2.22,
+          "sound": "tap"
+        }
+      ]
+    },
+    {
+      "seconds": 4,
+      "camera": {
+        "preset": "dramatic-zoom",
+        "subject": "stalker",
+        "position": [
+          2.72,
+          2.96,
+          -5.1
+        ],
+        "target": [
+          0.29,
+          1.91,
+          -16.0
+        ],
+        "drift": [
+          -0.25,
+          -0.42,
+          -1.64
+        ],
+        "fov": 49,
+        "focus": 11.4,
+        "aperture": 0.2
+      },
+      "actors": {
+        "scout": {
+          "from": [
+            -0.21,
+            0,
+            -9.0
+          ],
+          "yaw": -2.94,
+          "action": "idle",
+          "expression": "afraid",
+          "lookAt": "stalker",
+          "actions": [
+            {
+              "at": 2.27,
+              "action": "fall",
+              "blend": 0.37
+            }
+          ]
+        },
+        "stalker": {
+          "from": [
+            0.4,
+            0,
+            -16.0
+          ],
+          "yaw": -0.27,
+          "action": "loom",
+          "expression": "neutral",
+          "reveal": {
+            "start": 1.1,
+            "end": 2.72
+          }
+        }
+      },
+      "dialogue": {
+        "text": "At the end of the trail, something stood up."
+      },
+      "visuals": [
+        {
+          "type": "footprints",
+          "at": 0,
+          "duration": 4,
+          "color": "#49e6f2",
+          "positions": [
+            [
+              0.38,
+              0.024,
+              -7.65
+            ],
+            [
+              -0.38,
+              0.024,
+              -8.56
+            ],
+            [
+              0.38,
+              0.024,
+              -9.47
+            ],
+            [
+              -0.38,
+              0.024,
+              -10.38
+            ],
+            [
+              0.38,
+              0.024,
+              -11.290000000000001
+            ],
+            [
+              -0.38,
+              0.024,
+              -12.2
+            ],
+            [
+              0.38,
+              0.024,
+              -13.11
+            ],
+            [
+              -0.38,
+              0.024,
+              -14.02
+            ]
+          ],
+          "interval": 0.09,
+          "size": 0.96
+        },
+        {
+          "type": "energy",
+          "at": 0.87,
+          "duration": 2.44,
+          "color": "#6eeafa",
+          "actor": "stalker",
+          "position": [
+            0,
+            0.5,
+            0.46
+          ],
+          "size": 1.37,
+          "count": 104
+        },
+        {
+          "type": "particles",
+          "at": 1.04,
+          "duration": 2.96,
+          "color": "#65e5fb",
+          "actor": "stalker",
+          "position": [
+            0,
+            -0.26,
+            0.41
+          ],
+          "size": 1.65,
+          "count": 136
+        },
+        {
+          "type": "cracks",
+          "at": 2.18,
+          "duration": 1.82,
+          "color": "#6eeafa",
+          "actor": "stalker",
+          "position": [
+            0,
+            2.04,
+            0.35
+          ],
+          "size": 1.01
+        }
+      ],
+      "effects": [
+        {
+          "at": 0.92,
+          "sound": "whoosh"
+        },
+        {
+          "at": 2.46,
+          "sound": "chime"
+        },
+        {
+          "at": 2.94,
+          "sound": "tap"
+        }
+      ]
+    },
+    {
+      "seconds": 2.6,
+      "camera": {
+        "preset": "close-up",
+        "subject": "scout",
+        "position": [
+          -0.92,
+          4.2,
+          -13.05
+        ],
+        "target": [
+          -1.35,
+          3.78,
+          -9.05
+        ],
+        "drift": [
+          -0.28,
+          -0.16,
+          0.63
+        ],
+        "fov": 40,
+        "focus": 3.9,
+        "aperture": 0.4
+      },
+      "actors": {
+        "scout": {
+          "from": [
+            -1.35,
+            0,
+            -9.05
+          ],
+          "yaw": -2.96,
+          "action": "idle",
+          "expression": "afraid",
+          "lookAt": "stalker",
+          "actions": [
+            {
+              "at": 1.24,
+              "action": "cry",
+              "blend": 0.42
+            }
+          ]
+        },
+        "stalker": {
+          "from": [
+            0.4,
+            0,
+            -16.0
+          ],
+          "yaw": -0.27,
+          "action": "idle",
+          "expression": "neutral"
+        }
+      },
+      "dialogue": {
+        "text": "It looked me in the eyes."
+      },
+      "visuals": [
+        {
+          "type": "particles",
+          "at": 0,
+          "duration": 2.6,
+          "color": "#75d5ef",
+          "position": [
+            -1.5,
+            0.17,
+            -10.2
+          ],
+          "size": 1.4,
+          "count": 54
+        }
+      ],
+      "effects": [
+        {
+          "at": 1.75,
+          "sound": "tap"
+        }
+      ]
+    },
+    {
+      "seconds": 1.9,
+      "camera": {
+        "preset": "low-angle",
+        "subject": "stalker",
+        "position": [
+          2.28,
+          1.09,
+          -8.41
+        ],
+        "target": [
+          0.72,
+          2.16,
+          -16.6
+        ],
+        "drift": [
+          0.11,
+          0.65,
+          -0.39
+        ],
+        "fov": 47,
+        "focus": 7.7,
+        "aperture": 0.25
+      },
+      "actors": {
+        "stalker": {
+          "from": [
+            0.44,
+            0,
+            -16.05
+          ],
+          "yaw": -0.4,
+          "action": "recoil",
+          "expression": "neutral",
+          "to": [
+            0.25,
+            0,
+            -18.75
+          ],
+          "delay": 0.25
+        }
+      },
+      "dialogue": {
+        "text": "Then it backed away."
+      },
+      "visuals": [
+        {
+          "type": "cracks",
+          "at": 0,
+          "duration": 1.9,
+          "color": "#6eeafa",
+          "actor": "stalker",
+          "position": [
+            0,
+            2.04,
+            0.35
+          ]
+        },
+        {
+          "type": "particles",
+          "at": 0,
+          "duration": 1.9,
+          "color": "#62d6fa",
+          "actor": "stalker",
+          "position": [
+            0,
+            -0.43,
+            0.48
+          ],
+          "size": 1.71,
+          "count": 101
+        },
+        {
+          "type": "energy",
+          "at": 0.44,
+          "duration": 1.46,
+          "color": "#8edda2",
+          "position": [
+            0.6,
+            -0.28,
+            -20.9
+          ],
+          "size": 0.88,
+          "count": 56
+        }
+      ],
+      "effects": [
+        {
+          "at": 0.42,
+          "sound": "whoosh"
+        },
+        {
+          "at": 1.08,
+          "sound": "chime"
+        }
+      ]
+    }
+  ]
+}

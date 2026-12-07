@@ -1,0 +1,633 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/block-story/v3.json",
+  "title": "High-Fidelity Night Story v3",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 3
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "environment": {
+      "const": "medieval-night"
+    },
+    "characters": {
+      "type": "object",
+      "maxProperties": 12,
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^(?!constructor$|prototype$)[a-z][a-z0-9_-]{0,31}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/character"
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/shot"
+      },
+      "minItems": 1,
+      "maxItems": 40
+    },
+    "look": {
+      "type": "object",
+      "properties": {
+        "fog": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.13
+        },
+        "exposure": {
+          "type": "number",
+          "minimum": 0.45,
+          "maximum": 2.2
+        },
+        "bloom": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.2
+        },
+        "occlusion": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.8
+        },
+        "wetness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "fog",
+        "exposure",
+        "bloom",
+        "occlusion",
+        "wetness"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "title",
+    "environment",
+    "characters",
+    "shots",
+    "look"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "vector": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -150,
+        "maximum": 150
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "character": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "skin": {
+              "$ref": "#/$defs/color"
+            },
+            "shirt": {
+              "$ref": "#/$defs/color"
+            },
+            "pants": {
+              "$ref": "#/$defs/color"
+            },
+            "hair": {
+              "$ref": "#/$defs/color"
+            },
+            "shoes": {
+              "$ref": "#/$defs/color"
+            },
+            "accent": {
+              "$ref": "#/$defs/color"
+            },
+            "hairstyle": {
+              "enum": [
+                "crop",
+                "curls",
+                "braids",
+                "sweep",
+                "bun",
+                "bald"
+              ]
+            },
+            "clothing": {
+              "enum": [
+                "tee",
+                "hoodie",
+                "jacket",
+                "uniform"
+              ]
+            },
+            "accessories": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "glasses",
+                  "backpack",
+                  "bandage",
+                  "earrings"
+                ]
+              },
+              "uniqueItems": true,
+              "maxItems": 4
+            },
+            "proportions": {
+              "type": "object",
+              "properties": {
+                "height": {
+                  "type": "number",
+                  "minimum": 0.55,
+                  "maximum": 1.4
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 0.65,
+                  "maximum": 1.35
+                },
+                "head": {
+                  "type": "number",
+                  "minimum": 0.8,
+                  "maximum": 1.3
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "voice": {
+              "type": "string",
+              "pattern": "^[ab][fm]_[a-z]{2,16}$"
+            },
+            "kind": {
+              "const": "human"
+            }
+          },
+          "required": [
+            "skin",
+            "shirt",
+            "pants",
+            "hair",
+            "shoes",
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "creature"
+            },
+            "shell": {
+              "$ref": "#/$defs/color"
+            },
+            "trim": {
+              "$ref": "#/$defs/color"
+            },
+            "eyes": {
+              "$ref": "#/$defs/color"
+            },
+            "scale": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 1.9
+            },
+            "voice": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24
+            }
+          },
+          "required": [
+            "kind",
+            "shell",
+            "trim",
+            "eyes"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "preset": {
+          "enum": [
+            "close-up",
+            "tracking",
+            "over-shoulder",
+            "wide",
+            "dramatic-zoom",
+            "low-angle"
+          ]
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "shoulder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "offset": {
+          "$ref": "#/$defs/vector"
+        },
+        "target": {
+          "$ref": "#/$defs/vector"
+        },
+        "drift": {
+          "$ref": "#/$defs/vector"
+        },
+        "fov": {
+          "type": "number",
+          "minimum": 24,
+          "maximum": 68
+        },
+        "position": {
+          "$ref": "#/$defs/vector"
+        },
+        "focus": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 65
+        },
+        "aperture": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.6
+        }
+      },
+      "required": [
+        "preset"
+      ],
+      "additionalProperties": false
+    },
+    "actorPose": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/vector"
+        },
+        "to": {
+          "$ref": "#/$defs/vector"
+        },
+        "delay": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "smooth"
+          ]
+        },
+        "yaw": {
+          "type": "number",
+          "minimum": -6.3,
+          "maximum": 6.3
+        },
+        "expression": {
+          "enum": [
+            "neutral",
+            "smile",
+            "smug",
+            "grin",
+            "suspicious",
+            "proud",
+            "shocked",
+            "awe",
+            "nervous",
+            "bored",
+            "wink",
+            "worried",
+            "happy",
+            "sad",
+            "angry",
+            "afraid",
+            "surprised",
+            "confused"
+          ]
+        },
+        "action": {
+          "enum": [
+            "idle",
+            "walk",
+            "run",
+            "jump",
+            "sit",
+            "talk",
+            "cry",
+            "laugh",
+            "point",
+            "wave",
+            "fall",
+            "celebrate",
+            "prowl",
+            "loom",
+            "recoil"
+          ]
+        },
+        "blendFrom": {
+          "enum": [
+            "idle",
+            "walk",
+            "run",
+            "jump",
+            "sit",
+            "talk",
+            "cry",
+            "laugh",
+            "point",
+            "wave",
+            "fall",
+            "celebrate"
+          ]
+        },
+        "blend": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "lookAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "actions": {
+          "type": "array",
+          "maxItems": 24,
+          "items": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 20
+              },
+              "action": {
+                "enum": [
+                  "idle",
+                  "walk",
+                  "run",
+                  "jump",
+                  "sit",
+                  "talk",
+                  "cry",
+                  "laugh",
+                  "point",
+                  "wave",
+                  "fall",
+                  "celebrate"
+                ]
+              },
+              "blend": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "at",
+              "action"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "reveal": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "end": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 20
+            }
+          },
+          "required": [
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "from",
+        "yaw",
+        "expression",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "dialogue": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "speaker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "effect": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "sound": {
+          "enum": [
+            "chime",
+            "whoosh",
+            "tap"
+          ]
+        }
+      },
+      "required": [
+        "at",
+        "sound"
+      ],
+      "additionalProperties": false
+    },
+    "shot": {
+      "type": "object",
+      "properties": {
+        "seconds": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 20
+        },
+        "camera": {
+          "$ref": "#/$defs/camera"
+        },
+        "actors": {
+          "type": "object",
+          "maxProperties": 12,
+          "minProperties": 0,
+          "propertyNames": {
+            "pattern": "^(?!constructor$|prototype$)[a-z][a-z0-9_-]{0,31}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/actorPose"
+          }
+        },
+        "dialogue": {
+          "$ref": "#/$defs/dialogue"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          },
+          "minItems": 0,
+          "maxItems": 12
+        },
+        "visuals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/visual"
+          },
+          "minItems": 0,
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "seconds",
+        "camera",
+        "actors",
+        "dialogue"
+      ],
+      "additionalProperties": false
+    },
+    "visual": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "footprints",
+            "energy",
+            "particles",
+            "cracks"
+          ]
+        },
+        "at": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 20
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vector"
+          },
+          "minItems": 1,
+          "maxItems": 24
+        },
+        "position": {
+          "$ref": "#/$defs/vector"
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "interval": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 2
+        },
+        "size": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 4
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 250
+        }
+      },
+      "required": [
+        "type",
+        "at",
+        "duration",
+        "color"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "footprints"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "positions"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "cracks"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "actor"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

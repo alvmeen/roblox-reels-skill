@@ -4,12 +4,15 @@ import {StoryScene, duration} from "./StoryScene";
 import {FPS, type EngineProps} from "./types";
 import {CinematicStory} from "./cinema/Cinema";
 import type {CinemaStory, Word} from "./cinema/types";
+import {NightStory} from "./noir/Noir";
+import type {NoirStory} from "./noir/types";
 import townStory from "../../stories/last-lantern.json";
 
-type RenderProps = Omit<EngineProps, "story"> & {story: EngineProps["story"] | CinemaStory; words?: Word[]};
+type RenderProps = Omit<EngineProps, "story"> & {story: EngineProps["story"] | CinemaStory | NoirStory; words?: Word[]};
 
 const RenderStory: React.FC<RenderProps> = ({story, profile, diagnostics, words}) =>
-  story.version === 2 ? <CinematicStory story={story} profile={profile} words={words} />
+  story.version === 3 ? <NightStory story={story} profile={profile} words={words} />
+    : story.version === 2 ? <CinematicStory story={story} profile={profile} words={words} />
     : <StoryScene story={story} profile={profile} diagnostics={diagnostics} />;
 
 const defaultProps: RenderProps = {story: townStory as unknown as EngineProps["story"]};

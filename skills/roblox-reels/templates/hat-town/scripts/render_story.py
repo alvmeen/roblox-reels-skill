@@ -16,7 +16,7 @@ import numpy as np
 
 
 TEMPLATE = Path(__file__).resolve().parents[1]
-SCALES = {540: "0.5", 720: "0.6666666666666666", 1080: "1"}
+SCALES = {540: "0.5", 720: "0.6666666666666666", 900: "0.8333333333333334", 1080: "1"}
 FPS = 30
 RATE = 24_000
 
@@ -32,8 +32,8 @@ def reject_nonfinite(token):
 def load_story(path):
     story = json.loads(path.read_text(encoding="utf-8"), parse_constant=reject_nonfinite)
     version = story.get("version") if isinstance(story, dict) else None
-    if type(version) is not int or version not in (1, 2):
-        raise ValueError("Expected story schema version 1 or 2.")
+    if type(version) is not int or version not in (1, 2, 3):
+        raise ValueError("Expected story schema version 1, 2 or 3.")
     schema = json.loads((TEMPLATE / f"stories/story-v{version}.schema.json").read_text(encoding="utf-8"))
     Draft202012Validator(schema).validate(story)
     if sum(frames(shot["seconds"]) for shot in story["shots"]) > 120 * FPS:
@@ -48,7 +48,7 @@ def load_story(path):
         speaker = shot["dialogue"].get("speaker")
         if speaker is not None and speaker not in shot["actors"]:
             raise ValueError(f"Shot {number} speaker must be present in its cast.")
-        if version == 2:
+        if version >= 2:
             camera = shot["camera"]
             for key in ("subject", "shoulder"):
                 if key in camera and camera[key] not in shot["actors"]:
@@ -61,6 +61,23 @@ def load_story(path):
                 times = [cue["at"] for cue in track.get("actions", [])]
                 if any(a >= b for a, b in zip([0, *times], [*times, frames(shot["seconds"]) / FPS])):
                     raise ValueError(f"Shot {number} action cues must increase within the shot.")
+        for actor, track in shot["actors"].items():
+            if version == 3:
+                kind = story["characters"][actor]["kind"]
+                if kind == "human" and (track["action"] in {"prowl", "loom", "recoil"} or "reveal" in track):
+                    raise ValueError(f"Shot {number} uses a creature track on a human.")
+                if kind == "creature" and (track["action"] not in {"idle", "prowl", "loom", "recoil"} or "actions" in track):
+                    raise ValueError(f"Shot {number} uses an unsupported creature action.")
+                reveal = track.get("reveal")
+                if reveal and not (reveal["start"] < reveal["end"] <= shot["seconds"]):
+                    raise ValueError(f"Shot {number} reveal must fit within its shot.")
+        for visual in shot.get("visuals", []):
+            if visual.get("actor") and visual["actor"] not in shot["actors"]:
+                raise ValueError(f"Shot {number} visual effect references an absent actor.")
+            if visual["at"] + visual["duration"] > shot["seconds"] + 1e-8:
+                raise ValueError(f"Shot {number} visual effect exceeds the shot.")
+            if visual["type"] == "footprints" and (len(visual.get("positions", [])) - 1) * visual.get("interval", .22) >= visual["duration"]:
+                raise ValueError(f"Shot {number} finishes before all footprints activate.")
         for pose in shot.get("props", {}).values():
             if "hold" in pose and pose["hold"]["actor"] not in shot["actors"]:
                 raise ValueError(f"Shot {number} holds a prop on an absent actor.")
@@ -147,7 +164,7 @@ def soundtrack(story, output, model_directory, voice, directory):
     synthesize = voice_engine(model_directory, voice)
     aligner = None
     words = []
-    if story["version"] == 2:
+    if story["version"] >= 2:
         from align_words import WordAligner
         aligner = WordAligner(RATE)
     total_frames = sum(frames(shot["seconds"]) for shot in story["shots"])
@@ -155,7 +172,7 @@ def soundtrack(story, output, model_directory, voice, directory):
     start = 0
     for shot in story["shots"]:
         shot_samples = round(frames(shot["seconds"]) * RATE / FPS)
-        delay = round((0.14 if story["version"] == 2 else 0.27) * RATE)
+        delay = round((0.14 if story["version"] >= 2 else 0.27) * RATE)
         text = shot["dialogue"]["text"]
         speaker = shot["dialogue"].get("speaker")
         voice_id = story["characters"].get(speaker, {}).get("voice")
@@ -218,8 +235,8 @@ def main():
              str(TEMPLATE / "node_modules/.bin/remotion"), "render", "src/engine/index.tsx", "StoryEngine",
              str(picture), f"--props={props}", f"--browser-executable={args.browser}", "--gl=swangle",
              f"--scale={SCALES[args.width]}", f"--concurrency={args.concurrency}", "--codec=h264",
-             "--crf=16" if story["version"] == 2 else "--crf=18",
-             "--x264-preset=fast" if story["version"] == 2 else "--x264-preset=veryfast"],
+             "--crf=16" if story["version"] >= 2 else "--crf=18",
+             "--x264-preset=fast" if story["version"] >= 2 else "--x264-preset=veryfast"],
             cwd=TEMPLATE, check=True,
         )
         staged = work / "final.mp4"

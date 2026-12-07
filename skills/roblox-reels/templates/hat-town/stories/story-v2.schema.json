@@ -1,0 +1,617 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/block-story/v2.json",
+  "title": "Cinematic Block Story v2",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "environment": {
+      "enum": [
+        "town-square",
+        "classroom",
+        "house",
+        "bedroom",
+        "modern-street"
+      ]
+    },
+    "characters": {
+      "type": "object",
+      "maxProperties": 12,
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^(?!constructor$|prototype$)[a-z][a-z0-9_-]{0,31}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/character"
+      }
+    },
+    "props": {
+      "type": "object",
+      "maxProperties": 40,
+      "minProperties": 0,
+      "propertyNames": {
+        "pattern": "^(?!constructor$|prototype$)[a-z][a-z0-9_-]{0,31}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/prop"
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/shot"
+      },
+      "minItems": 1,
+      "maxItems": 40
+    }
+  },
+  "required": [
+    "version",
+    "title",
+    "environment",
+    "characters",
+    "shots"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "vector": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -150,
+        "maximum": 150
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "character": {
+      "type": "object",
+      "properties": {
+        "skin": {
+          "$ref": "#/$defs/color"
+        },
+        "shirt": {
+          "$ref": "#/$defs/color"
+        },
+        "pants": {
+          "$ref": "#/$defs/color"
+        },
+        "hair": {
+          "$ref": "#/$defs/color"
+        },
+        "shoes": {
+          "$ref": "#/$defs/color"
+        },
+        "accent": {
+          "$ref": "#/$defs/color"
+        },
+        "hairstyle": {
+          "enum": [
+            "crop",
+            "curls",
+            "braids",
+            "sweep",
+            "bun",
+            "bald"
+          ]
+        },
+        "clothing": {
+          "enum": [
+            "tee",
+            "hoodie",
+            "jacket",
+            "uniform"
+          ]
+        },
+        "accessories": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "glasses",
+              "backpack",
+              "bandage",
+              "earrings"
+            ]
+          },
+          "uniqueItems": true,
+          "maxItems": 4
+        },
+        "proportions": {
+          "type": "object",
+          "properties": {
+            "height": {
+              "type": "number",
+              "minimum": 0.55,
+              "maximum": 1.4
+            },
+            "width": {
+              "type": "number",
+              "minimum": 0.65,
+              "maximum": 1.35
+            },
+            "head": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 1.3
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "voice": {
+          "type": "string",
+          "pattern": "^[ab][fm]_[a-z]{2,16}$"
+        }
+      },
+      "required": [
+        "skin",
+        "shirt",
+        "pants",
+        "hair",
+        "shoes"
+      ],
+      "additionalProperties": false
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "preset": {
+          "enum": [
+            "close-up",
+            "tracking",
+            "over-shoulder",
+            "wide",
+            "dramatic-zoom"
+          ]
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "shoulder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "offset": {
+          "$ref": "#/$defs/vector"
+        },
+        "target": {
+          "$ref": "#/$defs/vector"
+        },
+        "drift": {
+          "$ref": "#/$defs/vector"
+        },
+        "fov": {
+          "type": "number",
+          "minimum": 24,
+          "maximum": 68
+        }
+      },
+      "required": [
+        "preset"
+      ],
+      "additionalProperties": false
+    },
+    "actorPose": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/vector"
+        },
+        "to": {
+          "$ref": "#/$defs/vector"
+        },
+        "delay": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "smooth"
+          ]
+        },
+        "yaw": {
+          "type": "number",
+          "minimum": -6.3,
+          "maximum": 6.3
+        },
+        "expression": {
+          "enum": [
+            "neutral",
+            "smile",
+            "smug",
+            "grin",
+            "suspicious",
+            "proud",
+            "shocked",
+            "awe",
+            "nervous",
+            "bored",
+            "wink",
+            "worried",
+            "happy",
+            "sad",
+            "angry",
+            "afraid",
+            "surprised",
+            "confused"
+          ]
+        },
+        "action": {
+          "enum": [
+            "idle",
+            "walk",
+            "run",
+            "jump",
+            "sit",
+            "talk",
+            "cry",
+            "laugh",
+            "point",
+            "wave",
+            "fall",
+            "celebrate"
+          ]
+        },
+        "blendFrom": {
+          "enum": [
+            "idle",
+            "walk",
+            "run",
+            "jump",
+            "sit",
+            "talk",
+            "cry",
+            "laugh",
+            "point",
+            "wave",
+            "fall",
+            "celebrate"
+          ]
+        },
+        "blend": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "lookAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "actions": {
+          "type": "array",
+          "maxItems": 24,
+          "items": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 20
+              },
+              "action": {
+                "enum": [
+                  "idle",
+                  "walk",
+                  "run",
+                  "jump",
+                  "sit",
+                  "talk",
+                  "cry",
+                  "laugh",
+                  "point",
+                  "wave",
+                  "fall",
+                  "celebrate"
+                ]
+              },
+              "blend": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "at",
+              "action"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "from",
+        "yaw",
+        "expression",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "prop": {
+      "type": "object",
+      "properties": {
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 20
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "outline": {
+          "type": "boolean"
+        },
+        "style": {
+          "enum": [
+            "block",
+            "lamp",
+            "shoe",
+            "cardboard",
+            "award"
+          ]
+        }
+      },
+      "required": [
+        "size",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "propPose": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "$ref": "#/$defs/vector"
+        },
+        "delay": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "smooth"
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/vector"
+        },
+        "until": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "scaleFrom": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "emissive": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.5
+        },
+        "spin": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -0.3,
+            "maximum": 0.3
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "bob": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "flicker": {
+          "type": "boolean"
+        },
+        "hold": {
+          "type": "object",
+          "properties": {
+            "actor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "hand": {
+              "enum": [
+                "left",
+                "right"
+              ]
+            },
+            "offset": {
+              "$ref": "#/$defs/vector"
+            }
+          },
+          "required": [
+            "actor",
+            "hand"
+          ],
+          "additionalProperties": false
+        },
+        "handoff": {
+          "type": "object",
+          "required": [
+            "actor",
+            "hand",
+            "at",
+            "duration"
+          ],
+          "properties": {
+            "actor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "hand": {
+              "enum": [
+                "left",
+                "right"
+              ]
+            },
+            "offset": {
+              "$ref": "#/$defs/vector"
+            },
+            "at": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.99
+            },
+            "duration": {
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "from"
+      ],
+      "additionalProperties": false
+    },
+    "dialogue": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "speaker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "effect": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "sound": {
+          "enum": [
+            "chime",
+            "whoosh",
+            "tap"
+          ]
+        }
+      },
+      "required": [
+        "at",
+        "sound"
+      ],
+      "additionalProperties": false
+    },
+    "shot": {
+      "type": "object",
+      "properties": {
+        "seconds": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 20
+        },
+        "camera": {
+          "$ref": "#/$defs/camera"
+        },
+        "actors": {
+          "type": "object",
+          "maxProperties": 12,
+          "minProperties": 0,
+          "propertyNames": {
+            "pattern": "^(?!constructor$|prototype$)[a-z][a-z0-9_-]{0,31}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/actorPose"
+          }
+        },
+        "props": {
+          "type": "object",
+          "maxProperties": 40,
+          "minProperties": 0,
+          "propertyNames": {
+            "pattern": "^(?!constructor$|prototype$)[a-z][a-z0-9_-]{0,31}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/propPose"
+          }
+        },
+        "dialogue": {
+          "$ref": "#/$defs/dialogue"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          },
+          "minItems": 0,
+          "maxItems": 12
+        },
+        "environment": {
+          "enum": [
+            "town-square",
+            "classroom",
+            "house",
+            "bedroom",
+            "modern-street"
+          ]
+        },
+        "lighting": {
+          "enum": [
+            "day",
+            "warm",
+            "night",
+            "golden"
+          ]
+        },
+        "card": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        }
+      },
+      "required": [
+        "seconds",
+        "camera",
+        "actors",
+        "dialogue"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

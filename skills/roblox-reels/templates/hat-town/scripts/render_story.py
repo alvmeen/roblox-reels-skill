@@ -1,4 +1,4 @@
-"""Validate a v1 storyboard, render its picture, and mux speech plus original effects."""
+"""Validate a versioned storyboard, render its picture, and mux speech plus original effects."""
 
 import argparse
 import json
@@ -31,7 +31,10 @@ def reject_nonfinite(token):
 
 def load_story(path):
     story = json.loads(path.read_text(encoding="utf-8"), parse_constant=reject_nonfinite)
-    schema = json.loads((TEMPLATE / "stories/story-v1.schema.json").read_text(encoding="utf-8"))
+    version = story.get("version") if isinstance(story, dict) else None
+    if type(version) is not int or version not in (1, 2):
+        raise ValueError("Expected story schema version 1 or 2.")
+    schema = json.loads((TEMPLATE / f"stories/story-v{version}.schema.json").read_text(encoding="utf-8"))
     Draft202012Validator(schema).validate(story)
     if sum(frames(shot["seconds"]) for shot in story["shots"]) > 120 * FPS:
         raise ValueError("Stories are limited to 120 seconds.")
@@ -45,7 +48,28 @@ def load_story(path):
         speaker = shot["dialogue"].get("speaker")
         if speaker is not None and speaker not in shot["actors"]:
             raise ValueError(f"Shot {number} speaker must be present in its cast.")
+        if version == 2:
+            camera = shot["camera"]
+            for key in ("subject", "shoulder"):
+                if key in camera and camera[key] not in shot["actors"]:
+                    raise ValueError(f"Shot {number} camera references an absent actor.")
+            if camera["preset"] == "over-shoulder" and not all(key in camera for key in ("subject", "shoulder")):
+                raise ValueError(f"Shot {number} over-shoulder camera needs a subject and a shoulder.")
+            for actor, track in shot["actors"].items():
+                if "lookAt" in track and (track["lookAt"] not in shot["actors"] or track["lookAt"] == actor):
+                    raise ValueError(f"Shot {number} contains an invalid gaze target.")
+                times = [cue["at"] for cue in track.get("actions", [])]
+                if any(a >= b for a, b in zip([0, *times], [*times, frames(shot["seconds"]) / FPS])):
+                    raise ValueError(f"Shot {number} action cues must increase within the shot.")
         for pose in shot.get("props", {}).values():
+            if "hold" in pose and pose["hold"]["actor"] not in shot["actors"]:
+                raise ValueError(f"Shot {number} holds a prop on an absent actor.")
+            handoff = pose.get("handoff")
+            if handoff and ("hold" not in pose or handoff["actor"] not in shot["actors"]
+                            or handoff["actor"] == pose["hold"]["actor"]
+                            or handoff["at"] < pose.get("delay", 0)
+                            or handoff["at"] + handoff["duration"] > min(1, pose.get("until", 1))):
+                raise ValueError(f"Shot {number} contains an invalid handoff.")
             if pose.get("until", 2) <= pose.get("delay", 0):
                 raise ValueError(f"Shot {number} contains a prop with an empty visibility interval.")
         if any(effect["at"] >= frames(shot["seconds"]) / FPS for effect in shot.get("effects", [])):
@@ -66,15 +90,16 @@ def voice_engine(model_directory, voice):
         )
         kokoro = Kokoro.from_session(session, str(model_directory / "voices-v1.0.bin"))
 
-        def synthesize(text, _directory):
-            samples, rate = kokoro.create(text, voice=voice, speed=1.0, lang="en-us")
+        def synthesize(text, _directory, speaker_voice=None):
+            selected = speaker_voice or voice
+            samples, rate = kokoro.create(text, voice=selected, speed=1.0, lang="en-gb" if selected.startswith("b") else "en-us")
             if rate != RATE:
                 raise ValueError(f"Unexpected Kokoro sample rate: {rate}")
             return samples
 
         return synthesize
 
-    def flite(text, directory):
+    def flite(text, directory, _speaker_voice=None):
         (directory / "line.txt").write_text(text, encoding="utf-8")
         speech = subprocess.check_output(
             ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "flite=voice=slt:textfile=line.txt",
@@ -120,13 +145,23 @@ def effect_wave(sound, start):
 
 def soundtrack(story, output, model_directory, voice, directory):
     synthesize = voice_engine(model_directory, voice)
+    aligner = None
+    words = []
+    if story["version"] == 2:
+        from align_words import WordAligner
+        aligner = WordAligner(RATE)
     total_frames = sum(frames(shot["seconds"]) for shot in story["shots"])
     mix = np.zeros(round(total_frames * RATE / FPS), dtype=np.float32)
     start = 0
     for shot in story["shots"]:
         shot_samples = round(frames(shot["seconds"]) * RATE / FPS)
-        delay = round(0.27 * RATE)
-        line = fit_line(synthesize(shot["dialogue"]["text"], directory), shot_samples - delay - round(0.15 * RATE))
+        delay = round((0.14 if story["version"] == 2 else 0.27) * RATE)
+        text = shot["dialogue"]["text"]
+        speaker = shot["dialogue"].get("speaker")
+        voice_id = story["characters"].get(speaker, {}).get("voice")
+        line = fit_line(synthesize(text, directory, voice_id), shot_samples - delay - round(0.15 * RATE))
+        if aligner:
+            words.extend(aligner.align(text, line, (start + delay) / RATE))
         peak = float(np.max(np.abs(line)))
         if peak == 0:
             raise ValueError("The voice engine produced silent dialogue.")
@@ -142,6 +177,7 @@ def soundtrack(story, output, model_directory, voice, directory):
     with wave.open(str(output), "wb") as target:
         target.setparams((1, 2, RATE, len(mix), "NONE", "not compressed"))
         target.writeframes(np.round(mix * 32767).astype("<i2").tobytes())
+    return words
 
 
 def main():
@@ -156,6 +192,7 @@ def main():
     parser.add_argument("--kokoro-models", type=Path)
     parser.add_argument("--voice", default="af_heart")
     parser.add_argument("--soundtrack-only", action="store_true")
+    parser.add_argument("--word-timings", type=Path, help="Save fitted dialogue timings as JSON.")
     args = parser.parse_args()
     output = args.output.resolve()
     story = load_story(args.story)
@@ -164,14 +201,16 @@ def main():
     with TemporaryDirectory(dir=output.parent) as temporary:
         work = Path(temporary)
         audio = output if args.soundtrack_only else work / "voice-and-effects.wav"
-        soundtrack(story, audio, args.kokoro_models, args.voice, work)
+        words = soundtrack(story, audio, args.kokoro_models, args.voice, work)
+        if args.word_timings:
+            args.word_timings.write_text(json.dumps(words, indent=2) + "\n", encoding="utf-8")
         if args.soundtrack_only:
             print(f"Soundtrack written in {time.monotonic() - started:.2f} s", flush=True)
             return
         print(f"Soundtrack generated in {time.monotonic() - started:.2f} s", flush=True)
         props = work / "props.json"
         profile = "scale-matched" if args.match_raster_scale else "optimized"
-        props.write_text(json.dumps({"story": story, "profile": profile}), encoding="utf-8")
+        props.write_text(json.dumps({"story": story, "profile": profile, "words": words}), encoding="utf-8")
         picture = work / "picture.mp4"
         subprocess.run(
             [sys.executable, str(TEMPLATE / "../../scripts/measure_render.py"),
@@ -179,7 +218,8 @@ def main():
              str(TEMPLATE / "node_modules/.bin/remotion"), "render", "src/engine/index.tsx", "StoryEngine",
              str(picture), f"--props={props}", f"--browser-executable={args.browser}", "--gl=swangle",
              f"--scale={SCALES[args.width]}", f"--concurrency={args.concurrency}", "--codec=h264",
-             "--crf=18", "--x264-preset=veryfast"],
+             "--crf=16" if story["version"] == 2 else "--crf=18",
+             "--x264-preset=fast" if story["version"] == 2 else "--x264-preset=veryfast"],
             cwd=TEMPLATE, check=True,
         )
         staged = work / "final.mp4"

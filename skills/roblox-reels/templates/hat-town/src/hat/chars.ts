@@ -3,9 +3,15 @@
 import * as THREE from "three";
 import { box, toon, canvasTex, geo, ink, INK } from "./kit";
 
-export type Expr = "neutral" | "smile" | "smug" | "grin" | "suspicious" | "proud" | "shocked" | "awe" | "nervous" | "bored" | "wink" | "worried";
+export type Expr = "neutral" | "smile" | "smug" | "grin" | "suspicious" | "proud" | "shocked" | "awe" | "nervous" | "bored" | "wink" | "worried" | "happy" | "sad" | "angry" | "afraid" | "surprised" | "confused";
 type Mouth = "line" | "smile" | "big" | "smirk" | "o" | "frown" | "wavy" | "talk";
-const EX: Record<Expr, { brow: [number, number]; mouth: Mouth; eye: number; py: number; px: number; sweat?: boolean; wink?: boolean; heavy?: boolean }> = {
+const EX: Record<Expr, { brow: [number, number]; mouth: Mouth; eye: number; py: number; px: number; sweat?: boolean; wink?: boolean; heavy?: boolean; tears?: boolean; blush?: boolean; asymmetry?: number }> = {
+  happy: { brow: [-7, -6], mouth: "big", eye: 1, py: 0, px: 0, blush: true },
+  sad: { brow: [-22, 7], mouth: "frown", eye: 0.82, py: 9, px: 0, tears: true },
+  angry: { brow: [15, -13], mouth: "frown", eye: 0.91, py: -2, px: 0 },
+  afraid: { brow: [-17, 1], mouth: "wavy", eye: 1.17, py: 0, px: 0, sweat: true },
+  surprised: { brow: [-22, -18], mouth: "o", eye: 1.22, py: -1, px: 0 },
+  confused: { brow: [-4, 1], mouth: "smirk", eye: 0.98, py: 0, px: -4, asymmetry: 14 },
   neutral: { brow: [0, 0], mouth: "line", eye: 1, py: 0, px: 0 },
   smile: { brow: [-4, 0], mouth: "smile", eye: 1, py: 0, px: 0 },
   smug: { brow: [6, -6], mouth: "smirk", eye: 0.9, py: 0, px: 0, heavy: true },
@@ -39,10 +45,18 @@ export const faceTex = (skin: string, e: Expr, talk: boolean, blink: boolean) =>
     // brows as filled quads (thick strokes as polygons, not wide lines)
     eyes.forEach(([x], i) => {
       const s = i === 0 ? 1 : -1;
-      const inner = 72 + p.brow[0], outer = 72 + p.brow[1];
+      const offset = i === 0 ? p.asymmetry ?? 0 : -(p.asymmetry ?? 0);
+      const inner = 72 + p.brow[0] + offset, outer = 72 + p.brow[1] + offset;
       const xi = x + 18 * s, xo = x - 22 * s;
       g.beginPath(); g.moveTo(xo, outer); g.lineTo(xi, inner); g.lineTo(xi, inner + 11); g.lineTo(xo, outer + 11); g.closePath(); g.fill();
     });
+    if (p.blush || p.tears) {
+      for (const x of [73, 183]) {
+        g.fillStyle = p.tears ? "#9ce5ff" : "#f69488";
+        g.beginPath(); g.ellipse(x, 151, p.tears ? 5 : 13, p.tears ? 15 : 5, 0, 0, Math.PI * 2); g.fill();
+      }
+      g.fillStyle = INK;
+    }
     const my = 178, m: Mouth = talk ? "talk" : p.mouth;
     g.lineWidth = 9;
     if (m === "line") { g.beginPath(); g.moveTo(104, my); g.lineTo(152, my); g.stroke(); }

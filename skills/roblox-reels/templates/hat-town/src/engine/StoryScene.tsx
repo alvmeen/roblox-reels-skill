@@ -20,7 +20,7 @@ const sampleMotion = (motion: Motion, progress: number): Vector => {
   ];
 };
 
-export const duration = (story: Story) => story.shots.reduce((total, shot) => total + Math.round(shot.seconds * FPS), 0);
+export const duration = (story: {shots: {seconds: number}[]}) => story.shots.reduce((total, shot) => total + Math.round(shot.seconds * FPS), 0);
 const selectShot = (story: Story, frame: number) => {
   let start = 0;
   const shot = story.shots.find((item) => {

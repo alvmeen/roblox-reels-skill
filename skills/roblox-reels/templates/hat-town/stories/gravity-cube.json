@@ -1,0 +1,539 @@
+{
+  "version": 1,
+  "title": "The Gravity Cube",
+  "environment": "classroom",
+  "characters": {
+    "mira": {
+      "skin": "#a16a43",
+      "shirt": "#dc6689",
+      "pants": "#393258",
+      "hair": "#281f38",
+      "hairStyle": "pony",
+      "hat": "#9063b5"
+    },
+    "sol": {
+      "skin": "#edbe98",
+      "shirt": "#347fbd",
+      "pants": "#314457",
+      "hair": "#643b24",
+      "hairStyle": "messy",
+      "hat": "#5fbf98"
+    }
+  },
+  "props": {
+    "cube": {
+      "size": [
+        0.96,
+        0.96,
+        0.96
+      ],
+      "color": "#5ab9f4"
+    },
+    "button": {
+      "size": [
+        0.57,
+        0.22,
+        0.53
+      ],
+      "color": "#ec7c36"
+    }
+  },
+  "shots": [
+    {
+      "seconds": 5,
+      "camera": {
+        "from": [
+          0,
+          8.0,
+          12
+        ],
+        "to": [
+          0.3,
+          7.2,
+          9
+        ],
+        "target": [
+          0,
+          4.1,
+          -5.2
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            -2.5,
+            0,
+            -4.3
+          ],
+          "yaw": 0.2,
+          "expression": "smile",
+          "action": "point",
+          "hats": 0
+        },
+        "sol": {
+          "from": [
+            2.5,
+            0,
+            -4.2
+          ],
+          "yaw": -0.2,
+          "expression": "awe",
+          "action": "idle",
+          "hats": 0
+        }
+      },
+      "props": {
+        "cube": {
+          "from": [
+            0,
+            3.1,
+            -6.4
+          ]
+        },
+        "button": {
+          "from": [
+            2.3,
+            2.95,
+            -6.4
+          ]
+        }
+      },
+      "dialogue": {
+        "text": "Our gravity cube is ready for the science fair.",
+        "speaker": "mira"
+      },
+      "effects": [
+        {
+          "at": 1.3,
+          "sound": "tap"
+        }
+      ]
+    },
+    {
+      "seconds": 5,
+      "camera": {
+        "from": [
+          2.8,
+          6.6,
+          5.8
+        ],
+        "to": [
+          3.1,
+          6.4,
+          4.1
+        ],
+        "target": [
+          1.0,
+          4.4,
+          -5.4
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            -2.5,
+            0,
+            -4.3
+          ],
+          "yaw": 0.35,
+          "expression": "worried",
+          "action": "idle",
+          "hats": 0
+        },
+        "sol": {
+          "from": [
+            2.5,
+            0,
+            -4.2
+          ],
+          "yaw": -0.4,
+          "expression": "shocked",
+          "action": "reach",
+          "hats": 0
+        }
+      },
+      "props": {
+        "cube": {
+          "from": [
+            0,
+            3.1,
+            -6.4
+          ],
+          "to": [
+            0.3,
+            7.7,
+            -6.1
+          ],
+          "delay": 0.28,
+          "spin": [
+            0.026,
+            0.04,
+            0.015
+          ],
+          "emissive": 0.36
+        },
+        "button": {
+          "from": [
+            2.3,
+            2.95,
+            -6.4
+          ]
+        }
+      },
+      "dialogue": {
+        "text": "One press sent it straight toward the ceiling."
+      },
+      "effects": [
+        {
+          "at": 1.42,
+          "sound": "whoosh"
+        }
+      ]
+    },
+    {
+      "seconds": 5,
+      "camera": {
+        "from": [
+          -1,
+          9.6,
+          12
+        ],
+        "to": [
+          -1.9,
+          9.2,
+          9
+        ],
+        "target": [
+          0.9,
+          6,
+          -4.6
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            -2.5,
+            0,
+            -4.3
+          ],
+          "yaw": 0.65,
+          "expression": "worried",
+          "action": "run",
+          "hats": 0,
+          "to": [
+            -0.4,
+            0,
+            -3.8
+          ]
+        },
+        "sol": {
+          "from": [
+            2.5,
+            0,
+            -4.2
+          ],
+          "yaw": -0.25,
+          "expression": "nervous",
+          "action": "point",
+          "hats": 0
+        }
+      },
+      "props": {
+        "cube": {
+          "from": [
+            0.3,
+            7.7,
+            -6.1
+          ],
+          "to": [
+            2.8,
+            7.9,
+            -4.9
+          ],
+          "spin": [
+            0.02,
+            0.035,
+            0.02
+          ],
+          "bob": 0.13,
+          "emissive": 0.45
+        },
+        "button": {
+          "from": [
+            2.3,
+            2.95,
+            -6.4
+          ],
+          "to": [
+            1.4,
+            2.1,
+            -4.6
+          ],
+          "delay": 0.56
+        }
+      },
+      "dialogue": {
+        "text": "Mira ran for the switch, but it slid off the desk."
+      },
+      "effects": [
+        {
+          "at": 3.5,
+          "sound": "tap"
+        }
+      ]
+    },
+    {
+      "seconds": 5,
+      "camera": {
+        "from": [
+          1.5,
+          6.8,
+          9
+        ],
+        "to": [
+          0.4,
+          6.3,
+          7
+        ],
+        "target": [
+          0,
+          3.9,
+          -4.4
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            -0.5,
+            0,
+            -3.8
+          ],
+          "yaw": 0.35,
+          "expression": "proud",
+          "action": "reach",
+          "hats": 0
+        },
+        "sol": {
+          "from": [
+            2.2,
+            0,
+            -4.6
+          ],
+          "yaw": -0.3,
+          "expression": "awe",
+          "action": "idle",
+          "hats": 0
+        }
+      },
+      "props": {
+        "cube": {
+          "from": [
+            2.8,
+            7.9,
+            -4.9
+          ],
+          "to": [
+            1.3,
+            6.3,
+            -4.7
+          ],
+          "spin": [
+            0.02,
+            0.035,
+            0.02
+          ],
+          "emissive": 0.36
+        },
+        "button": {
+          "from": [
+            1.4,
+            2.1,
+            -4.6
+          ],
+          "to": [
+            -0.25,
+            3.45,
+            -3.15
+          ],
+          "delay": 0.17,
+          "spin": [
+            0.03,
+            0.05,
+            0
+          ]
+        }
+      },
+      "dialogue": {
+        "text": "Catch the switch, Mira. Now turn it upside down!",
+        "speaker": "sol"
+      },
+      "effects": [
+        {
+          "at": 1.5,
+          "sound": "whoosh"
+        }
+      ]
+    },
+    {
+      "seconds": 5,
+      "camera": {
+        "from": [
+          -0.6,
+          8.6,
+          10
+        ],
+        "to": [
+          -1.2,
+          6.6,
+          7
+        ],
+        "target": [
+          0,
+          4.2,
+          -5.5
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            -2.5,
+            0,
+            -4.3
+          ],
+          "yaw": 0.33,
+          "expression": "grin",
+          "action": "reach",
+          "hats": 0
+        },
+        "sol": {
+          "from": [
+            2.5,
+            0,
+            -4.2
+          ],
+          "yaw": -0.33,
+          "expression": "smile",
+          "action": "point",
+          "hats": 0
+        }
+      },
+      "props": {
+        "cube": {
+          "from": [
+            1.3,
+            6.3,
+            -4.7
+          ],
+          "to": [
+            0,
+            3.1,
+            -6.4
+          ],
+          "delay": 0.15,
+          "spin": [
+            0.014,
+            0.03,
+            0
+          ],
+          "emissive": 0.22
+        },
+        "button": {
+          "from": [
+            -1.5,
+            3.45,
+            -3.7
+          ],
+          "spin": [
+            0.019,
+            0,
+            0
+          ]
+        }
+      },
+      "dialogue": {
+        "text": "She flipped it. The cube came down like a feather."
+      },
+      "effects": [
+        {
+          "at": 3.4,
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "seconds": 5,
+      "camera": {
+        "from": [
+          0.4,
+          7,
+          9
+        ],
+        "to": [
+          0,
+          8.4,
+          13
+        ],
+        "target": [
+          0,
+          4.4,
+          -5.5
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            -2.5,
+            0,
+            -4.3
+          ],
+          "yaw": 0.18,
+          "expression": "grin",
+          "action": "cheer",
+          "hats": 0
+        },
+        "sol": {
+          "from": [
+            2.5,
+            0,
+            -4.2
+          ],
+          "yaw": -0.18,
+          "expression": "grin",
+          "action": "cheer",
+          "hats": 0
+        }
+      },
+      "props": {
+        "cube": {
+          "from": [
+            0,
+            3.1,
+            -6.4
+          ]
+        },
+        "button": {
+          "from": [
+            2.3,
+            2.95,
+            -6.4
+          ]
+        }
+      },
+      "dialogue": {
+        "text": "First prize went to the experiment that almost escaped."
+      },
+      "effects": [
+        {
+          "at": 0.3,
+          "sound": "chime"
+        }
+      ]
+    }
+  ]
+}

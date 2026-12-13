@@ -1,0 +1,1891 @@
+{
+  "version": 2,
+  "title": "One Lie Left",
+  "environment": "juniper-bay",
+  "characters": {
+    "mira": {
+      "kit": {
+        "hair": "hair-sparks-a",
+        "top": "tops-hoodie-a",
+        "shoes": "shoes-court-a",
+        "accessory": "back-weekender-a",
+        "palette": {
+          "sole": "#fff1df",
+          "cord": "#fff1c7",
+          "hardware": "#ffc673",
+          "skin": "#e5a875",
+          "hair": "#663044",
+          "hairHighlight": "#a45348",
+          "primary": "#ff903b",
+          "trim": "#c4395f",
+          "rib": "#db5a4b",
+          "pants": "#4a5997",
+          "seam": "#9f3b55",
+          "shoe": "#f46c70",
+          "shoeTrim": "#b93254",
+          "accessory": "#be3a69"
+        }
+      },
+      "voice": "af_bella"
+    },
+    "teo": {
+      "kit": {
+        "hair": "hair-coils-a",
+        "top": "tops-anorak-a",
+        "shoes": "shoes-ridge-a",
+        "accessory": "pin-compass-a",
+        "palette": {
+          "sole": "#fff1df",
+          "cord": "#fff1c7",
+          "hardware": "#ffc673",
+          "skin": "#a96549",
+          "hair": "#31345c",
+          "hairHighlight": "#5c528e",
+          "primary": "#39c1b3",
+          "trim": "#97f3d9",
+          "rib": "#29738b",
+          "pants": "#4c3b7f",
+          "seam": "#1f6a76",
+          "shoe": "#976fe0",
+          "shoeTrim": "#6339ae",
+          "accessory": "#ed6c72"
+        }
+      },
+      "voice": "am_michael"
+    },
+    "bea": {
+      "kit": {
+        "hair": "hair-swoop-a",
+        "top": "tops-anorak-a",
+        "shoes": "shoes-court-a",
+        "accessory": "pin-compass-a",
+        "palette": {
+          "sole": "#fff1df",
+          "cord": "#fff1c7",
+          "hardware": "#ffc673",
+          "skin": "#bd795b",
+          "hair": "#613958",
+          "hairHighlight": "#a45348",
+          "primary": "#9f75ed",
+          "trim": "#ffe592",
+          "rib": "#db5a4b",
+          "pants": "#4a5997",
+          "seam": "#9f3b55",
+          "shoe": "#f46c70",
+          "shoeTrim": "#b93254",
+          "accessory": "#be3a69"
+        }
+      },
+      "voice": "af_heart"
+    }
+  },
+  "captions": "yellow-word",
+  "town": {
+    "lighting": "night",
+    "pedestrians": 46,
+    "vehicles": 4,
+    "quality": {
+      "ao": false,
+      "bloom": true,
+      "shadows": true,
+      "lodDistance": 46
+    },
+    "activity": {
+      "gatherings": [
+        {
+          "at": [
+            33.45,
+            0.39,
+            -60.2
+          ],
+          "count": 13,
+          "radius": 2.5,
+          "action": "celebrate",
+          "cue": 0.6
+        },
+        {
+          "at": [
+            42.72,
+            0.39,
+            -61.5
+          ],
+          "count": 13,
+          "radius": 2.95,
+          "action": "react",
+          "cue": 0.35
+        },
+        {
+          "at": [
+            38.4,
+            0.78,
+            -65.0
+          ],
+          "count": 13,
+          "radius": 3.2,
+          "action": "chat"
+        }
+      ],
+      "walkers": [
+        {
+          "path": "residential-track",
+          "count": 5,
+          "speed": 1.65
+        },
+        {
+          "path": "market-walk",
+          "count": 4,
+          "speed": 1.45
+        }
+      ],
+      "traffic": [
+        {
+          "asset": "vehicle-hatchback",
+          "points": [
+            [
+              2.58,
+              0.027,
+              38
+            ],
+            [
+              2.58,
+              0.027,
+              28
+            ],
+            [
+              -2.47,
+              0.027,
+              24
+            ],
+            [
+              -2.47,
+              0.027,
+              36
+            ]
+          ],
+          "count": 2,
+          "speed": 4.7,
+          "stop": {
+            "at": 1,
+            "seconds": 0.85
+          }
+        },
+        {
+          "asset": "vehicle-van",
+          "points": [
+            [
+              -2.65,
+              0.027,
+              20
+            ],
+            [
+              -2.65,
+              0.027,
+              40
+            ],
+            [
+              2.6,
+              0.027,
+              44
+            ],
+            [
+              2.6,
+              0.027,
+              19
+            ]
+          ],
+          "count": 2,
+          "speed": 4.1
+        }
+      ]
+    }
+  },
+  "props": {
+    "gift": {
+      "library": "gift"
+    },
+    "bag": {
+      "library": "shopping-bag"
+    },
+    "phone": {
+      "library": "phone"
+    }
+  },
+  "shots": [
+    {
+      "seconds": 1.6,
+      "environment": "juniper-bay",
+      "lighting": "night",
+      "camera": {
+        "preset": "dramatic-zoom",
+        "target": [
+          39.3,
+          4.326,
+          -59.0
+        ],
+        "offset": [
+          -0.58,
+          0.4,
+          10.7
+        ],
+        "fov": 43,
+        "drift": [
+          0.8,
+          0.02,
+          -1.15
+        ]
+      },
+      "actors": {
+        "teo": {
+          "from": [
+            39.3,
+            0.386,
+            -59.0
+          ],
+          "action": "idle",
+          "expression": "surprised",
+          "yaw": -0.12
+        }
+      },
+      "dialogue": {
+        "text": "His lie went public."
+      },
+      "floating": [
+        {
+          "type": "number",
+          "actor": "teo",
+          "color": "#ff5579",
+          "size": 0.89,
+          "at": 0,
+          "duration": 1.6,
+          "from": 1,
+          "to": 0
+        },
+        {
+          "type": "surprise",
+          "actor": "teo",
+          "at": 0.6,
+          "duration": 1.0,
+          "size": 0.4,
+          "offset": [
+            1.1,
+            0.05,
+            0
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "at": 0.47,
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "seconds": 2.0,
+      "environment": "juniper-bay",
+      "lighting": "day",
+      "camera": {
+        "preset": "wide",
+        "townAnchor": "aerial",
+        "drift": [
+          -6,
+          -5,
+          -7
+        ]
+      },
+      "actors": {},
+      "dialogue": {
+        "text": "In Juniper Bay, lies cost points."
+      },
+      "card": "THAT MORNING"
+    },
+    {
+      "seconds": 2.066666666666667,
+      "environment": "cloud-cafe",
+      "lighting": "day",
+      "camera": {
+        "preset": "close-up",
+        "target": [
+          0.1,
+          3.76,
+          -8
+        ],
+        "offset": [
+          -0.45,
+          -0.8,
+          9
+        ],
+        "fov": 46,
+        "drift": [
+          0.66,
+          0.24,
+          -1
+        ]
+      },
+      "actors": {
+        "bea": {
+          "from": [
+            0.1,
+            0,
+            -8
+          ],
+          "action": "talk",
+          "expression": "happy",
+          "yaw": 0.04
+        }
+      },
+      "dialogue": {
+        "text": "Hit zero? Everyone gets the truth.",
+        "speaker": "bea"
+      },
+      "floating": [
+        {
+          "type": "number",
+          "actor": "bea",
+          "color": "#ffe563",
+          "size": 0.89,
+          "at": 0,
+          "duration": 2.066666666666667,
+          "from": 8,
+          "to": 8
+        }
+      ]
+    },
+    {
+      "seconds": 1.8,
+      "environment": "cloud-cafe",
+      "lighting": "day",
+      "camera": {
+        "preset": "wide",
+        "target": [
+          -0.52,
+          2.7,
+          -5.2
+        ],
+        "offset": [
+          0.4,
+          0.92,
+          12.6
+        ],
+        "fov": 45,
+        "drift": [
+          -0.9,
+          0.1,
+          -0.7
+        ]
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            -2,
+            0,
+            -5.9
+          ],
+          "action": "point",
+          "expression": "happy",
+          "yaw": 0.26
+        },
+        "bea": {
+          "from": [
+            0.1,
+            0,
+            -8
+          ],
+          "action": "receive",
+          "expression": "surprised",
+          "yaw": -0.22
+        }
+      },
+      "dialogue": {
+        "text": "Your rent. From all of us.",
+        "speaker": "mira"
+      },
+      "props": {
+        "gift": {
+          "from": [
+            0.92,
+            1.365,
+            -3.78
+          ]
+        }
+      },
+      "effects": [
+        {
+          "at": 0.92,
+          "sound": "tap"
+        }
+      ]
+    },
+    {
+      "seconds": 1.5666666666666667,
+      "environment": "cloud-cafe",
+      "lighting": "day",
+      "camera": {
+        "preset": "wide",
+        "target": [
+          0.68,
+          1.83,
+          -3.94
+        ],
+        "offset": [
+          1.4,
+          1.45,
+          3.6
+        ],
+        "fov": 38,
+        "drift": [
+          -0.24,
+          -0.1,
+          -0.3
+        ]
+      },
+      "actors": {},
+      "dialogue": {
+        "text": "Every tip is in that box."
+      },
+      "props": {
+        "gift": {
+          "from": [
+            0.92,
+            1.365,
+            -3.78
+          ]
+        }
+      }
+    },
+    {
+      "seconds": 1.7333333333333334,
+      "environment": "cloud-cafe",
+      "lighting": "day",
+      "camera": {
+        "preset": "close-up",
+        "target": [
+          1.95,
+          3.55,
+          -6.1
+        ],
+        "offset": [
+          -1.35,
+          0.65,
+          8.9
+        ],
+        "fov": 44,
+        "drift": [
+          0.4,
+          -0.12,
+          -0.7
+        ]
+      },
+      "actors": {
+        "teo": {
+          "from": [
+            1.95,
+            0,
+            -6.1
+          ],
+          "action": "give",
+          "expression": "happy",
+          "yaw": -0.25
+        }
+      },
+      "dialogue": {
+        "text": "I can keep it safe.",
+        "speaker": "teo"
+      },
+      "floating": [
+        {
+          "type": "number",
+          "actor": "teo",
+          "color": "#ffe563",
+          "size": 0.89,
+          "at": 0,
+          "duration": 1.7333333333333334,
+          "from": 1,
+          "to": 1
+        }
+      ],
+      "props": {
+        "gift": {
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "hold": {
+            "actor": "teo",
+            "hand": "right",
+            "offset": [
+              0,
+              -0.29,
+              0.19
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seconds": 2.033333333333333,
+      "environment": "juniper-bay",
+      "lighting": "day",
+      "camera": {
+        "preset": "tracking",
+        "subject": "mira",
+        "offset": [
+          -1.6,
+          1.45,
+          12.1
+        ],
+        "fov": 44,
+        "drift": [
+          1,
+          0.25,
+          -1.15
+        ]
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            6.5,
+            0.03,
+            30
+          ],
+          "action": "run",
+          "expression": "surprised",
+          "yaw": 0,
+          "to": [
+            6.5,
+            0.03,
+            34.3
+          ]
+        }
+      },
+      "dialogue": {
+        "text": "By sunset, the box was gone."
+      },
+      "floating": [
+        {
+          "type": "dust",
+          "actor": "mira",
+          "at": 0.1,
+          "duration": 1.9333333333333331,
+          "size": 0.65,
+          "count": 7
+        }
+      ],
+      "effects": [
+        {
+          "at": 0.16,
+          "sound": "whoosh"
+        }
+      ]
+    },
+    {
+      "seconds": 1.7333333333333334,
+      "environment": "basket-supermarket",
+      "lighting": "day",
+      "camera": {
+        "preset": "wide",
+        "target": [
+          0.0050000000000000044,
+          3.026,
+          -1.71
+        ],
+        "offset": [
+          0.43,
+          1,
+          13.2
+        ],
+        "fov": 45,
+        "drift": [
+          -0.9,
+          0.1,
+          -0.7
+        ]
+      },
+      "actors": {
+        "teo": {
+          "from": [
+            1.44,
+            0.026,
+            -1.84
+          ],
+          "action": "point",
+          "expression": "neutral",
+          "yaw": -0.36,
+          "lookAt": "mira"
+        },
+        "mira": {
+          "from": [
+            -1.43,
+            0.026,
+            -1.58
+          ],
+          "action": "idle",
+          "expression": "surprised",
+          "yaw": 0.42
+        }
+      },
+      "dialogue": {
+        "text": "Your bag was by the counter.",
+        "speaker": "teo"
+      },
+      "props": {
+        "bag": {
+          "from": [
+            0.3,
+            0,
+            -0.55
+          ]
+        }
+      }
+    },
+    {
+      "seconds": 1.5666666666666667,
+      "environment": "basket-supermarket",
+      "lighting": "day",
+      "camera": {
+        "preset": "close-up",
+        "target": [
+          -1.43,
+          3.5759999999999996,
+          -1.58
+        ],
+        "offset": [
+          -1.35,
+          0.65,
+          8.9
+        ],
+        "fov": 44,
+        "drift": [
+          0.4,
+          -0.12,
+          -0.7
+        ]
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            -1.43,
+            0.026,
+            -1.58
+          ],
+          "action": "idle",
+          "expression": "surprised",
+          "yaw": 0.24
+        }
+      },
+      "dialogue": {
+        "text": "That proves nothing."
+      },
+      "floating": [
+        {
+          "type": "number",
+          "actor": "mira",
+          "color": "#ffe563",
+          "size": 0.89,
+          "at": 0,
+          "duration": 1.5666666666666667,
+          "from": 3,
+          "to": 3
+        },
+        {
+          "type": "surprise",
+          "actor": "mira",
+          "at": 0.12,
+          "duration": 1.4466666666666668,
+          "size": 0.8,
+          "offset": [
+            0.95,
+            0,
+            0
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "at": 0.25,
+          "sound": "tap"
+        }
+      ]
+    },
+    {
+      "seconds": 1.9333333333333333,
+      "environment": "basket-supermarket",
+      "lighting": "day",
+      "camera": {
+        "preset": "over-shoulder",
+        "subject": "mira",
+        "shoulder": "teo",
+        "target": [
+          -0.9199999999999999,
+          3.476,
+          -1.58
+        ],
+        "offset": [
+          2.45,
+          0.35,
+          5.5
+        ],
+        "fov": 48,
+        "drift": [
+          -0.35,
+          0.03,
+          -0.25
+        ]
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            -1.43,
+            0.026,
+            -1.58
+          ],
+          "action": "talk",
+          "expression": "angry",
+          "yaw": 0.51,
+          "lookAt": "teo"
+        },
+        "teo": {
+          "from": [
+            1.44,
+            0.026,
+            -1.84
+          ],
+          "action": "idle",
+          "expression": "neutral",
+          "yaw": -1.25
+        }
+      },
+      "dialogue": {
+        "text": "You think I took it?",
+        "speaker": "mira"
+      }
+    },
+    {
+      "seconds": 1.9,
+      "environment": "basket-supermarket",
+      "lighting": "day",
+      "camera": {
+        "preset": "over-shoulder",
+        "subject": "teo",
+        "shoulder": "mira",
+        "target": [
+          0.9299999999999999,
+          3.476,
+          -1.84
+        ],
+        "offset": [
+          -2.45,
+          0.35,
+          5.5
+        ],
+        "fov": 48,
+        "drift": [
+          0.35,
+          0.03,
+          -0.25
+        ]
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            -1.43,
+            0.026,
+            -1.58
+          ],
+          "action": "idle",
+          "expression": "sad",
+          "yaw": 1.2
+        },
+        "teo": {
+          "from": [
+            1.44,
+            0.026,
+            -1.84
+          ],
+          "action": "talk",
+          "expression": "neutral",
+          "yaw": -0.38,
+          "lookAt": "mira"
+        }
+      },
+      "dialogue": {
+        "text": "Take that up with Bea.",
+        "speaker": "teo"
+      },
+      "floating": [
+        {
+          "type": "number",
+          "actor": "teo",
+          "color": "#ffe563",
+          "size": 0.89,
+          "at": 0,
+          "duration": 1.9,
+          "from": 1,
+          "to": 1
+        }
+      ]
+    },
+    {
+      "seconds": 2.4,
+      "environment": "juniper-bay",
+      "lighting": "day",
+      "camera": {
+        "preset": "close-up",
+        "target": [
+          6.5,
+          3.5799999999999996,
+          30
+        ],
+        "offset": [
+          -1.35,
+          0.65,
+          8.9
+        ],
+        "fov": 44,
+        "drift": [
+          0.4,
+          -0.12,
+          -0.7
+        ]
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            6.5,
+            0.03,
+            30
+          ],
+          "action": "walk",
+          "expression": "sad",
+          "yaw": 0.09,
+          "to": [
+            6.85,
+            0.03,
+            31.4
+          ]
+        }
+      },
+      "dialogue": {
+        "text": "He wanted me to stay quiet."
+      }
+    },
+    {
+      "seconds": 2.3333333333333335,
+      "environment": "cloud-cafe",
+      "lighting": "day",
+      "camera": {
+        "preset": "close-up",
+        "target": [
+          -2,
+          3.46,
+          -5.9
+        ],
+        "offset": [
+          0.7,
+          0.5,
+          7.25
+        ],
+        "fov": 43,
+        "drift": [
+          -0.5,
+          0.08,
+          -0.72
+        ]
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            -2,
+            0,
+            -5.9
+          ],
+          "action": "talk",
+          "expression": "sad",
+          "yaw": 0.2,
+          "lookAt": "bea"
+        },
+        "bea": {
+          "from": [
+            0.1,
+            0,
+            -8
+          ],
+          "action": "idle",
+          "expression": "sad",
+          "yaw": -0.26
+        }
+      },
+      "dialogue": {
+        "text": "I did give him the box.",
+        "speaker": "mira"
+      }
+    },
+    {
+      "seconds": 2.2666666666666666,
+      "environment": "cloud-cafe",
+      "lighting": "day",
+      "camera": {
+        "preset": "close-up",
+        "target": [
+          0.1,
+          3.55,
+          -8
+        ],
+        "offset": [
+          -1.35,
+          0.65,
+          8.9
+        ],
+        "fov": 44,
+        "drift": [
+          0.4,
+          -0.12,
+          -0.7
+        ]
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            -2,
+            0,
+            -5.9
+          ],
+          "action": "idle",
+          "expression": "sad",
+          "yaw": 0.4
+        },
+        "bea": {
+          "from": [
+            0.1,
+            0,
+            -8
+          ],
+          "action": "point",
+          "expression": "neutral",
+          "yaw": -0.12,
+          "lookAt": "mira"
+        }
+      },
+      "dialogue": {
+        "text": "Then say that. In front of everyone.",
+        "speaker": "bea"
+      }
+    },
+    {
+      "seconds": 2.1333333333333333,
+      "environment": "juniper-bay",
+      "lighting": "night",
+      "camera": {
+        "preset": "wide",
+        "townAnchor": "party",
+        "drift": [
+          -0.9,
+          0.2,
+          -1.25
+        ]
+      },
+      "actors": {},
+      "dialogue": {
+        "text": "That night, nobody wanted to hear me."
+      }
+    },
+    {
+      "seconds": 2.066666666666667,
+      "environment": "juniper-bay",
+      "lighting": "night",
+      "camera": {
+        "preset": "wide",
+        "target": [
+          37.925,
+          3.386,
+          -58.95
+        ],
+        "offset": [
+          0.43,
+          1,
+          13.2
+        ],
+        "fov": 45,
+        "drift": [
+          -0.9,
+          0.1,
+          -0.7
+        ]
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            36.55,
+            0.386,
+            -58.9
+          ],
+          "action": "talk",
+          "expression": "sad",
+          "yaw": 0.05,
+          "lookAt": "teo"
+        },
+        "teo": {
+          "from": [
+            39.3,
+            0.386,
+            -59.0
+          ],
+          "action": "idle",
+          "expression": "neutral",
+          "yaw": -0.16
+        },
+        "bea": {
+          "from": [
+            38,
+            0.386,
+            -61.22
+          ],
+          "action": "idle",
+          "expression": "neutral",
+          "yaw": 0
+        }
+      },
+      "dialogue": {
+        "text": "I gave the box to Teo.",
+        "speaker": "mira"
+      },
+      "floating": [
+        {
+          "type": "number",
+          "actor": "mira",
+          "color": "#ffe563",
+          "size": 0.89,
+          "at": 0,
+          "duration": 2.066666666666667,
+          "from": 3,
+          "to": 3
+        },
+        {
+          "type": "number",
+          "actor": "teo",
+          "color": "#ffe563",
+          "size": 0.89,
+          "at": 0,
+          "duration": 2.066666666666667,
+          "from": 1,
+          "to": 1
+        }
+      ]
+    },
+    {
+      "seconds": 1.9,
+      "environment": "juniper-bay",
+      "lighting": "night",
+      "camera": {
+        "preset": "close-up",
+        "target": [
+          36.55,
+          3.936,
+          -58.9
+        ],
+        "offset": [
+          -1.35,
+          0.65,
+          8.9
+        ],
+        "fov": 44,
+        "drift": [
+          0.4,
+          -0.12,
+          -0.7
+        ]
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            36.55,
+            0.386,
+            -58.9
+          ],
+          "action": "point",
+          "expression": "angry",
+          "yaw": 0.45,
+          "lookAt": "teo"
+        },
+        "teo": {
+          "from": [
+            39.3,
+            0.386,
+            -59.0
+          ],
+          "action": "idle",
+          "expression": "surprised",
+          "yaw": -0.15
+        }
+      },
+      "dialogue": {
+        "text": "Ask him what happened next.",
+        "speaker": "mira"
+      }
+    },
+    {
+      "seconds": 1.8666666666666667,
+      "environment": "juniper-bay",
+      "lighting": "night",
+      "camera": {
+        "preset": "close-up",
+        "target": [
+          39.3,
+          4.146,
+          -59.0
+        ],
+        "offset": [
+          -0.45,
+          -0.8,
+          9
+        ],
+        "fov": 46,
+        "drift": [
+          0.66,
+          0.24,
+          -1
+        ]
+      },
+      "actors": {
+        "teo": {
+          "from": [
+            39.3,
+            0.386,
+            -59.0
+          ],
+          "action": "talk",
+          "expression": "neutral",
+          "yaw": -0.11,
+          "actions": [
+            {
+              "at": 1.3,
+              "action": "idle",
+              "blend": 0.22
+            }
+          ]
+        }
+      },
+      "dialogue": {
+        "text": "I never touched that box.",
+        "speaker": "teo"
+      },
+      "floating": [
+        {
+          "type": "number",
+          "actor": "teo",
+          "color": "#ffe563",
+          "size": 0.89,
+          "at": 0,
+          "duration": 1.8666666666666667,
+          "from": 1,
+          "to": 1
+        }
+      ],
+      "effects": [
+        {
+          "at": 1.39,
+          "sound": "tap"
+        }
+      ]
+    },
+    {
+      "seconds": 1.4666666666666666,
+      "environment": "juniper-bay",
+      "lighting": "night",
+      "camera": {
+        "preset": "dramatic-zoom",
+        "target": [
+          39.3,
+          4.326,
+          -59.0
+        ],
+        "offset": [
+          -0.58,
+          0.4,
+          10.7
+        ],
+        "fov": 43,
+        "drift": [
+          0.8,
+          0.02,
+          -1.15
+        ]
+      },
+      "actors": {
+        "teo": {
+          "from": [
+            39.3,
+            0.386,
+            -59.0
+          ],
+          "action": "idle",
+          "expression": "surprised",
+          "yaw": -0.12
+        }
+      },
+      "dialogue": {
+        "text": "Then his number blinked."
+      },
+      "floating": [
+        {
+          "type": "number",
+          "actor": "teo",
+          "color": "#ff5579",
+          "size": 0.89,
+          "at": 0,
+          "duration": 1.4666666666666666,
+          "from": 1,
+          "to": 0
+        },
+        {
+          "type": "impact",
+          "actor": "teo",
+          "at": 0.55,
+          "duration": 0.9166666666666665,
+          "size": 0.7,
+          "count": 7
+        }
+      ],
+      "effects": [
+        {
+          "at": 0.47,
+          "sound": "chime"
+        }
+      ]
+    },
+    {
+      "seconds": 2.3666666666666667,
+      "environment": "juniper-bay",
+      "lighting": "night",
+      "camera": {
+        "preset": "close-up",
+        "target": [
+          37.9,
+          3.83,
+          -61.22
+        ],
+        "offset": [
+          -1.7,
+          0.44,
+          7.4
+        ],
+        "fov": 43,
+        "drift": [
+          0.38,
+          0.04,
+          -0.45
+        ]
+      },
+      "actors": {
+        "bea": {
+          "from": [
+            38,
+            0.386,
+            -61.22
+          ],
+          "action": "idle",
+          "expression": "surprised",
+          "yaw": 0.16,
+          "lookAt": "teo"
+        },
+        "teo": {
+          "from": [
+            39.3,
+            0.386,
+            -59.0
+          ],
+          "action": "idle",
+          "expression": "sad",
+          "yaw": -0.09
+        }
+      },
+      "dialogue": {
+        "text": "The truth came out of his mouth."
+      }
+    },
+    {
+      "seconds": 2.6,
+      "environment": "juniper-bay",
+      "lighting": "night",
+      "camera": {
+        "preset": "close-up",
+        "target": [
+          39.3,
+          3.846,
+          -59.0
+        ],
+        "offset": [
+          0.7,
+          0.5,
+          7.25
+        ],
+        "fov": 43,
+        "drift": [
+          -0.5,
+          0.08,
+          -0.72
+        ]
+      },
+      "actors": {
+        "teo": {
+          "from": [
+            39.3,
+            0.386,
+            -59.0
+          ],
+          "action": "talk",
+          "expression": "sad",
+          "yaw": -0.12
+        }
+      },
+      "dialogue": {
+        "text": "I hid it under the cafe counter.",
+        "speaker": "teo"
+      },
+      "floating": [
+        {
+          "type": "number",
+          "actor": "teo",
+          "color": "#ff5579",
+          "size": 0.89,
+          "at": 0,
+          "duration": 2.6,
+          "from": 0,
+          "to": 0
+        }
+      ]
+    },
+    {
+      "seconds": 3.033333333333333,
+      "environment": "juniper-bay",
+      "lighting": "night",
+      "camera": {
+        "preset": "over-shoulder",
+        "subject": "teo",
+        "shoulder": "mira",
+        "target": [
+          38.79,
+          3.8360000000000003,
+          -59.0
+        ],
+        "offset": [
+          -2.45,
+          0.35,
+          5.5
+        ],
+        "fov": 48,
+        "drift": [
+          0.35,
+          0.03,
+          -0.25
+        ]
+      },
+      "actors": {
+        "teo": {
+          "from": [
+            39.3,
+            0.386,
+            -59.0
+          ],
+          "action": "talk",
+          "expression": "sad",
+          "yaw": -0.28,
+          "lookAt": "mira"
+        },
+        "mira": {
+          "from": [
+            36.55,
+            0.386,
+            -58.9
+          ],
+          "action": "idle",
+          "expression": "sad",
+          "yaw": 0.28
+        }
+      },
+      "dialogue": {
+        "text": "I thought I could put it back tomorrow.",
+        "speaker": "teo"
+      }
+    },
+    {
+      "seconds": 1.8,
+      "environment": "cloud-cafe",
+      "lighting": "day",
+      "camera": {
+        "preset": "wide",
+        "target": [
+          0,
+          0.7,
+          -8.6
+        ],
+        "offset": [
+          1.3,
+          1.25,
+          2.48
+        ],
+        "fov": 38,
+        "drift": [
+          -0.22,
+          -0.1,
+          -0.25
+        ]
+      },
+      "actors": {},
+      "dialogue": {
+        "text": "There it was. Still sealed."
+      },
+      "props": {
+        "gift": {
+          "from": [
+            0,
+            0.03,
+            -8.6
+          ]
+        }
+      },
+      "effects": [
+        {
+          "at": 0.41,
+          "sound": "tap"
+        }
+      ]
+    },
+    {
+      "seconds": 2.3,
+      "environment": "cloud-cafe",
+      "lighting": "day",
+      "camera": {
+        "preset": "wide",
+        "target": [
+          -0.025000000000000022,
+          3.0,
+          -6.0
+        ],
+        "offset": [
+          0.43,
+          1,
+          13.2
+        ],
+        "fov": 45,
+        "drift": [
+          -0.9,
+          0.1,
+          -0.7
+        ]
+      },
+      "actors": {
+        "teo": {
+          "from": [
+            1.36,
+            0,
+            -6.3
+          ],
+          "action": "give",
+          "expression": "sad",
+          "yaw": -1.05
+        },
+        "bea": {
+          "from": [
+            -1.22,
+            0,
+            -6.24
+          ],
+          "action": "receive",
+          "expression": "surprised",
+          "yaw": 1.03
+        }
+      },
+      "dialogue": {
+        "text": "Here. Count it. All of it.",
+        "speaker": "teo"
+      },
+      "props": {
+        "gift": {
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "hold": {
+            "actor": "teo",
+            "hand": "right",
+            "offset": [
+              0,
+              -0.29,
+              0.19
+            ]
+          },
+          "handoff": {
+            "actor": "bea",
+            "hand": "left",
+            "at": 0.4,
+            "duration": 0.28,
+            "offset": [
+              0,
+              -0.29,
+              0.19
+            ]
+          }
+        }
+      },
+      "effects": [
+        {
+          "at": 1.15,
+          "sound": "tap"
+        }
+      ]
+    },
+    {
+      "seconds": 2.033333333333333,
+      "environment": "cloud-cafe",
+      "lighting": "day",
+      "camera": {
+        "preset": "close-up",
+        "target": [
+          0.1,
+          3.76,
+          -8
+        ],
+        "offset": [
+          -0.45,
+          -0.8,
+          9
+        ],
+        "fov": 46,
+        "drift": [
+          0.66,
+          0.24,
+          -1
+        ]
+      },
+      "actors": {
+        "bea": {
+          "from": [
+            0.1,
+            0,
+            -8
+          ],
+          "action": "talk",
+          "expression": "happy",
+          "yaw": 0.14
+        }
+      },
+      "dialogue": {
+        "text": "The cafe opens tomorrow.",
+        "speaker": "bea"
+      },
+      "props": {
+        "gift": {
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "hold": {
+            "actor": "bea",
+            "hand": "right",
+            "offset": [
+              0,
+              -0.29,
+              0.19
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seconds": 1.9666666666666666,
+      "environment": "juniper-bay",
+      "lighting": "night",
+      "camera": {
+        "preset": "over-shoulder",
+        "subject": "teo",
+        "shoulder": "mira",
+        "target": [
+          38.79,
+          3.8360000000000003,
+          -59.0
+        ],
+        "offset": [
+          -2.45,
+          0.35,
+          5.5
+        ],
+        "fov": 48,
+        "drift": [
+          0.35,
+          0.03,
+          -0.25
+        ]
+      },
+      "actors": {
+        "teo": {
+          "from": [
+            39.3,
+            0.386,
+            -59.0
+          ],
+          "action": "talk",
+          "expression": "sad",
+          "yaw": -0.41,
+          "lookAt": "mira"
+        },
+        "mira": {
+          "from": [
+            36.55,
+            0.386,
+            -58.9
+          ],
+          "action": "idle",
+          "expression": "neutral",
+          "yaw": 0.36
+        }
+      },
+      "dialogue": {
+        "text": "I owe you. Off the scoreboard.",
+        "speaker": "teo"
+      }
+    },
+    {
+      "seconds": 2.2333333333333334,
+      "environment": "juniper-bay",
+      "lighting": "night",
+      "camera": {
+        "preset": "close-up",
+        "target": [
+          36.55,
+          3.846,
+          -58.9
+        ],
+        "offset": [
+          0.7,
+          0.5,
+          7.25
+        ],
+        "fov": 43,
+        "drift": [
+          -0.5,
+          0.08,
+          -0.72
+        ]
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            36.55,
+            0.386,
+            -58.9
+          ],
+          "action": "talk",
+          "expression": "happy",
+          "yaw": 0.33,
+          "lookAt": "teo"
+        },
+        "teo": {
+          "from": [
+            39.3,
+            0.386,
+            -59.0
+          ],
+          "action": "idle",
+          "expression": "sad",
+          "yaw": -0.26
+        }
+      },
+      "dialogue": {
+        "text": "Then help me open the cafe.",
+        "speaker": "mira"
+      }
+    },
+    {
+      "seconds": 1.9666666666666666,
+      "environment": "juniper-bay",
+      "lighting": "night",
+      "camera": {
+        "preset": "close-up",
+        "target": [
+          39.3,
+          3.936,
+          -59.0
+        ],
+        "offset": [
+          -1.35,
+          0.65,
+          8.9
+        ],
+        "fov": 44,
+        "drift": [
+          0.4,
+          -0.12,
+          -0.7
+        ]
+      },
+      "actors": {
+        "teo": {
+          "from": [
+            39.3,
+            0.386,
+            -59.0
+          ],
+          "action": "talk",
+          "expression": "happy",
+          "yaw": -0.23
+        }
+      },
+      "dialogue": {
+        "text": "Six a.m.? You’re brutal.",
+        "speaker": "teo"
+      },
+      "floating": [
+        {
+          "type": "number",
+          "actor": "teo",
+          "color": "#ff5579",
+          "size": 0.89,
+          "at": 0,
+          "duration": 1.9666666666666666,
+          "from": 0,
+          "to": 0
+        }
+      ]
+    },
+    {
+      "seconds": 1.7666666666666666,
+      "environment": "juniper-bay",
+      "lighting": "night",
+      "camera": {
+        "preset": "close-up",
+        "target": [
+          36.55,
+          4.146,
+          -58.9
+        ],
+        "offset": [
+          -0.45,
+          -0.8,
+          9
+        ],
+        "fov": 46,
+        "drift": [
+          0.66,
+          0.24,
+          -1
+        ]
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            36.55,
+            0.386,
+            -58.9
+          ],
+          "action": "laugh",
+          "expression": "happy",
+          "yaw": 0.17
+        }
+      },
+      "dialogue": {
+        "text": "And I haven’t lied once.",
+        "speaker": "mira"
+      },
+      "floating": [
+        {
+          "type": "number",
+          "actor": "mira",
+          "color": "#ffe563",
+          "size": 0.89,
+          "at": 0,
+          "duration": 1.7666666666666666,
+          "from": 3,
+          "to": 3
+        },
+        {
+          "type": "sparkles",
+          "actor": "mira",
+          "at": 0.55,
+          "duration": 1.2166666666666666,
+          "count": 7,
+          "size": 0.56
+        }
+      ]
+    },
+    {
+      "seconds": 1.5666666666666667,
+      "environment": "juniper-bay",
+      "lighting": "night",
+      "camera": {
+        "preset": "wide",
+        "target": [
+          37.925,
+          3.386,
+          -58.95
+        ],
+        "offset": [
+          0.43,
+          1,
+          13.2
+        ],
+        "fov": 45,
+        "drift": [
+          -0.9,
+          0.1,
+          -0.7
+        ]
+      },
+      "actors": {
+        "mira": {
+          "from": [
+            36.55,
+            0.386,
+            -58.9
+          ],
+          "action": "wave",
+          "expression": "happy",
+          "yaw": 0.17
+        },
+        "teo": {
+          "from": [
+            39.3,
+            0.386,
+            -59.0
+          ],
+          "action": "laugh",
+          "expression": "happy",
+          "yaw": -0.2
+        },
+        "bea": {
+          "from": [
+            38,
+            0.386,
+            -61.22
+          ],
+          "action": "celebrate",
+          "expression": "happy",
+          "yaw": 0.11
+        }
+      },
+      "dialogue": {
+        "text": "See you at six.",
+        "speaker": "mira"
+      },
+      "floating": [
+        {
+          "type": "confetti",
+          "actor": "bea",
+          "at": 0.16,
+          "duration": 1.4066666666666667,
+          "count": 15,
+          "size": 0.84
+        }
+      ],
+      "effects": [
+        {
+          "at": 0.43,
+          "sound": "chime"
+        }
+      ]
+    }
+  ]
+}

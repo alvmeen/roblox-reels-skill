@@ -1,0 +1,125 @@
+{
+  "version": 2,
+  "title": "After Class",
+  "environment": "juniper-classroom",
+  "characters": {
+    "mira": {
+      "kit": {
+        "hair": "hair-sparks-a",
+        "top": "tops-hoodie-a",
+        "shoes": "shoes-court-a",
+        "accessory": "back-weekender-a",
+        "palette": {
+          "sole": "#fff1df",
+          "cord": "#fff1c7",
+          "hardware": "#ffc673",
+          "skin": "#e5a875",
+          "hair": "#663044",
+          "hairHighlight": "#a45348",
+          "primary": "#ff903b",
+          "trim": "#c4395f",
+          "rib": "#db5a4b",
+          "pants": "#4a5997",
+          "seam": "#9f3b55",
+          "shoe": "#f46c70",
+          "shoeTrim": "#b93254",
+          "accessory": "#be3a69"
+        }
+      },
+      "voice": "af_bella"
+    },
+    "teo": {
+      "kit": {
+        "hair": "hair-coils-a",
+        "top": "tops-anorak-a",
+        "shoes": "shoes-ridge-a",
+        "accessory": "pin-compass-a",
+        "palette": {
+          "sole": "#fff1df",
+          "cord": "#fff1c7",
+          "hardware": "#ffc673",
+          "skin": "#a96549",
+          "hair": "#31345c",
+          "hairHighlight": "#5c528e",
+          "primary": "#39c1b3",
+          "trim": "#97f3d9",
+          "rib": "#29738b",
+          "pants": "#4c3b7f",
+          "seam": "#1f6a76",
+          "shoe": "#976fe0",
+          "shoeTrim": "#6339ae",
+          "accessory": "#ed6c72"
+        }
+      },
+      "voice": "am_michael"
+    }
+  },
+  "captions": "yellow-word",
+  "shots": [
+    {
+      "seconds": 5,
+      "camera": {
+        "preset": "wide",
+        "target": [
+          0.25,
+          2.75,
+          -5.72
+        ],
+        "offset": [
+          2.5,
+          1.45,
+          14
+        ],
+        "fov": 44,
+        "drift": [
+          0,
+          0,
+          0
+        ]
+      },
+      "actors": {
+        "mira": {
+          "yaw": 0.42,
+          "action": "point",
+          "expression": "happy",
+          "from": [
+            -2,
+            0.027,
+            -7.7
+          ]
+        },
+        "teo": {
+          "yaw": -0.32,
+          "action": "cry",
+          "expression": "crying",
+          "from": [
+            2.25,
+            0.027,
+            -6.06
+          ]
+        }
+      },
+      "dialogue": {
+        "speaker": "mira",
+        "text": "We can try again."
+      },
+      "floating": [
+        {
+          "type": "tears",
+          "at": 0,
+          "duration": 4.8,
+          "actor": "teo",
+          "offset": [
+            0,
+            0,
+            1
+          ],
+          "count": 6,
+          "size": 0.79
+        }
+      ],
+      "props": {},
+      "effects": []
+    }
+  ]
+}

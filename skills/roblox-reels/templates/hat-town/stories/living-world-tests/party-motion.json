@@ -1,0 +1,271 @@
+{
+  "version": 2,
+  "title": "Light Up the Terrace",
+  "environment": "juniper-bay",
+  "characters": {
+    "mira": {
+      "kit": {
+        "hair": "hair-sparks-a",
+        "top": "tops-hoodie-a",
+        "shoes": "shoes-court-a",
+        "accessory": "back-weekender-a",
+        "palette": {
+          "sole": "#fff1df",
+          "cord": "#fff1c7",
+          "hardware": "#ffc673",
+          "skin": "#e5a875",
+          "hair": "#663044",
+          "hairHighlight": "#a45348",
+          "primary": "#ff903b",
+          "trim": "#c4395f",
+          "rib": "#db5a4b",
+          "pants": "#4a5997",
+          "seam": "#9f3b55",
+          "shoe": "#f46c70",
+          "shoeTrim": "#b93254",
+          "accessory": "#be3a69"
+        }
+      },
+      "voice": "af_bella"
+    },
+    "teo": {
+      "kit": {
+        "hair": "hair-coils-a",
+        "top": "tops-anorak-a",
+        "shoes": "shoes-ridge-a",
+        "accessory": "pin-compass-a",
+        "palette": {
+          "sole": "#fff1df",
+          "cord": "#fff1c7",
+          "hardware": "#ffc673",
+          "skin": "#a96549",
+          "hair": "#31345c",
+          "hairHighlight": "#5c528e",
+          "primary": "#39c1b3",
+          "trim": "#97f3d9",
+          "rib": "#29738b",
+          "pants": "#4c3b7f",
+          "seam": "#1f6a76",
+          "shoe": "#976fe0",
+          "shoeTrim": "#6339ae",
+          "accessory": "#ed6c72"
+        }
+      },
+      "voice": "am_michael"
+    }
+  },
+  "captions": "yellow-word",
+  "town": {
+    "lighting": "night",
+    "pedestrians": 42,
+    "vehicles": 4,
+    "quality": {
+      "ao": false,
+      "bloom": true,
+      "shadows": true,
+      "lodDistance": 51
+    },
+    "activity": {
+      "gatherings": [
+        {
+          "at": [
+            33.45,
+            0.39,
+            -60.2
+          ],
+          "count": 13,
+          "radius": 2.5,
+          "action": "celebrate",
+          "cue": 0.6
+        },
+        {
+          "at": [
+            42.72,
+            0.39,
+            -61.5
+          ],
+          "count": 13,
+          "radius": 2.95,
+          "action": "react",
+          "cue": 0.35
+        },
+        {
+          "at": [
+            38.4,
+            0.78,
+            -65.0
+          ],
+          "count": 13,
+          "radius": 3.2,
+          "action": "chat"
+        }
+      ]
+    }
+  },
+  "shots": [
+    {
+      "seconds": 5,
+      "camera": {
+        "preset": "wide",
+        "target": [
+          38,
+          3.16,
+          -60.1
+        ],
+        "offset": [
+          0.36,
+          1.25,
+          15.7
+        ],
+        "fov": 49,
+        "drift": [
+          -0.3,
+          0.52,
+          -1.04
+        ]
+      },
+      "actors": {
+        "mira": {
+          "yaw": 0.3,
+          "action": "celebrate",
+          "expression": "happy",
+          "from": [
+            36.64,
+            0.386,
+            -58.9
+          ],
+          "actions": [
+            {
+              "at": 1.45,
+              "action": "jump",
+              "blend": 0.27
+            },
+            {
+              "at": 2.52,
+              "action": "celebrate",
+              "blend": 0.27
+            }
+          ]
+        },
+        "teo": {
+          "yaw": -0.22,
+          "action": "celebrate",
+          "expression": "surprised",
+          "from": [
+            39.25,
+            0.386,
+            -58.94
+          ],
+          "actions": [
+            {
+              "at": 1.85,
+              "action": "jump",
+              "blend": 0.27
+            },
+            {
+              "at": 2.84,
+              "action": "celebrate",
+              "blend": 0.27
+            }
+          ]
+        }
+      },
+      "dialogue": {
+        "speaker": "mira",
+        "text": "Everybody, make some noise!"
+      },
+      "floating": [
+        {
+          "type": "counter",
+          "at": 0.15,
+          "duration": 4.59,
+          "actor": "mira",
+          "to": 12,
+          "size": 0.59,
+          "from": 0
+        },
+        {
+          "type": "number",
+          "at": 1.25,
+          "duration": 2.1,
+          "actor": "teo",
+          "to": 8,
+          "size": 0.56,
+          "offset": [
+            0.18,
+            0.5,
+            0
+          ],
+          "from": 1
+        },
+        {
+          "type": "confetti",
+          "at": 0.38,
+          "duration": 4.45,
+          "position": [
+            38,
+            4.5,
+            -58.75
+          ],
+          "count": 22,
+          "size": 1.18
+        },
+        {
+          "type": "coins",
+          "at": 0.8,
+          "duration": 2.5,
+          "position": [
+            37.1,
+            3.98,
+            -59.05
+          ],
+          "size": 0.65,
+          "count": 9
+        },
+        {
+          "type": "hearts",
+          "at": 1.5,
+          "duration": 3.18,
+          "position": [
+            39.5,
+            4.12,
+            -59.05
+          ],
+          "size": 0.88,
+          "count": 13
+        },
+        {
+          "type": "sparkles",
+          "at": 2.23,
+          "duration": 2.6,
+          "position": [
+            38,
+            3.06,
+            -59.05
+          ],
+          "size": 0.76,
+          "count": 9
+        }
+      ],
+      "props": {},
+      "effects": [
+        {
+          "at": 0.25,
+          "sound": "chime"
+        },
+        {
+          "at": 0.59,
+          "sound": "whoosh"
+        },
+        {
+          "at": 1.71,
+          "sound": "chime"
+        },
+        {
+          "at": 3.04,
+          "sound": "tap"
+        }
+      ]
+    }
+  ]
+}

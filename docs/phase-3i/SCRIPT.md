@@ -2,7 +2,7 @@
 
 **Logline.** In Juniper Bay, a lie costs one point. When the town blames Mira for stealing a cafe’s rent money, the only way to clear her name is to get the thief to lie one more time.
 
-**Cast.** Mira (Kokoro af_bella), Teo (am_michael), Bea (af_heart). Mira also narrates.
+**Cast.** Mira (Kokoro af_bella), Teo (am_michael), Bea (af_heart). The narration is written from Mira’s perspective. The local mix uses af_heart for narration.
 
 ## Script
 

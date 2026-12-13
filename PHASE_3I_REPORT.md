@@ -28,7 +28,7 @@ The opening full-resolution diagnostics sampled 160–176 submitted draws and 49
 
 ### Local graphics probes
 
-On the same four frames of the opening at 720p, stock Chromium’s EGL path produced a decodable clip after increasing the browser timeout. Its three warm frames took 3.38–4.04 seconds each. A SwiftShader run with software compositing reported only 188 ms of total screenshot capture across four frames, but its warm frame times were 6.97–10.17 seconds because the delay moved to WebGL readback before capture. EGL with software compositing also decoded, with warm frame times of 2.55–6.02 seconds. These short probes ran alongside the final render and cannot establish an isolated baseline. No GPU was exposed. The existing browser also lacked the Remotion shared-memory capture protocol, and the remotion.media endpoint returned HTTP 403 in this environment.
+On the same four frames of the opening at 720p, stock Chromium’s EGL path produced a decodable clip after increasing the browser timeout. Its three warm frames took 3.38–4.04 seconds each. A SwiftShader run with software compositing reported an average of 188 ms per screenshot across four frames, but its warm frame times were 6.97–10.17 seconds because the delay moved to WebGL readback before capture. EGL with software compositing also decoded, with warm frame times of 2.55–6.02 seconds. These short probes ran alongside the final render and cannot establish an isolated baseline. No GPU was exposed. The existing browser also lacked the Remotion shared-memory capture protocol, and the remotion.media endpoint returned HTTP 403 in this environment.
 
 ## Limitations
 
